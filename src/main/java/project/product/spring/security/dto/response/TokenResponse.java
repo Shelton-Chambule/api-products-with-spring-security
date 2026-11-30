@@ -1,4 +1,4 @@
-package project.product.spring.security.dto;
+package project.product.spring.security.dto.response;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

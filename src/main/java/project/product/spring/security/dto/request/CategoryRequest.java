@@ -1,15 +1,14 @@
-package project.product.spring.security.dto.category;
+package project.product.spring.security.dto.request;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import project.product.spring.security.entity.Category;
 
+@AllArgsConstructor
 @NoArgsConstructor
 @Setter
 @Getter
-@AllArgsConstructor
 public class CategoryRequest {
 
     @NotBlank(message = "Required filed")

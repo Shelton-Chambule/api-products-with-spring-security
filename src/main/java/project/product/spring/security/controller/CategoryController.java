@@ -7,8 +7,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import project.product.spring.security.dto.category.CategoryRequest;
-import project.product.spring.security.dto.category.CategoryResponse;
+import project.product.spring.security.dto.request.CategoryRequest;
+import project.product.spring.security.dto.response.CategoryResponse;
 import project.product.spring.security.services.CategoryService;
 
 @RestController
@@ -21,26 +21,31 @@ public class CategoryController {
 
     @PostMapping("/createCategory")
     public ResponseEntity<CategoryResponse> createCategory(@RequestBody @Valid CategoryRequest categoryRequest) {
+        log.info("POST /category/createCategory - name '{}'", categoryRequest.getName());
         return ResponseEntity.status(HttpStatus.CREATED).body(categoryService.createCategory(categoryRequest));
     }
 
     @GetMapping("/findAll")
     public  ResponseEntity<Page<CategoryResponse>> getAllCategory(Pageable pageable){
+        log.debug("GET /category/findAll - page {}", pageable.getPageNumber());
         return ResponseEntity.status(HttpStatus.OK).body( categoryService.findAll(pageable));
     }
 
     @GetMapping("/{categoryId}")
     public  ResponseEntity<CategoryResponse> getOneCategory(@PathVariable Long categoryId){
+        log.debug("GET /category/{} ", categoryId);
         return ResponseEntity.status(HttpStatus.OK).body(categoryService.findById(categoryId));
     }
 
     @PutMapping("/{categoryId}")
     public  ResponseEntity<CategoryResponse> updateCategory(@PathVariable  Long categoryId, @RequestBody @Valid CategoryRequest categoryRequest){
+        log.info("PUT /category/{} - name '{}'", categoryId, categoryRequest.getName());
         return ResponseEntity.status(HttpStatus.OK).body(categoryService.update(categoryId,categoryRequest));
     }
 
     @DeleteMapping("/{categoryId}")
     public ResponseEntity<CategoryResponse> deleteOneCategory(@PathVariable Long categoryId){
+        log.info("DELETE /category/{}", categoryId);
         categoryService.deleteCategory(categoryId);
         return ResponseEntity.noContent().build();
     }
