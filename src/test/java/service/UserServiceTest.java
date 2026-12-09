@@ -62,9 +62,6 @@ class UserServiceTest {
         userRequest = new UserRequest("chambule@gmail.com", "123456789", UserRole.USER);
 
         entity = new User();
-        entity.setLogin(userRequest.getLogin());
-        entity.setPassword(userRequest.getPassword());
-        entity.setRole(userRequest.getRole());
 
         saved = new User();
         saved.setId(1L);
@@ -154,9 +151,8 @@ class UserServiceTest {
         userExisting.setPassword("12345678");
         userExisting.setRole(UserRole.USER);
 
-        UserRequest request = new UserRequest();
-        request.setLogin("malo@gmail.com");
-        request.setPassword("012345678");
+        UserRequest request = new UserRequest("malo@gmail.com","012345678",UserRole.ADMIN);
+
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(userExisting));
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
@@ -173,8 +169,6 @@ class UserServiceTest {
     @Test
     void should_notUpdateUser_when_userIdNotExists() {
 
-        userRequest.setLogin("chambule@gmail.com");
-        userRequest.setPassword("123453Chambule");
         long userIdNotExisting = 4L;
 
         when(userRepository.findById(userIdNotExisting)).thenReturn(Optional.empty());

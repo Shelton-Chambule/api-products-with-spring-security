@@ -54,20 +54,20 @@ public class ProductServiceTest {
     @BeforeEach
     void setUp(){
 
+        category = new Category(1L, "Alimentary");
+
         productRequest = new ProductRequest("Rice",200.0, 1L);
 
         productResponse = new ProductResponse(1L,"Rice",200.0, 1L);
 
-        entity = new Product();
-        entity.setName(productRequest.getName());
-        entity.setPrice(productRequest.getPrice());
+        entity = new Product(1L,"Rice",200.0,category);
 
         savedProduct = new Product();
         savedProduct.setId(1L);
         savedProduct.setName("Rice");
         savedProduct.setPrice(200.0);
 
-         category = new Category(1L, "Alimentary");
+
     }
 
 
@@ -167,10 +167,7 @@ public class ProductServiceTest {
         productExisting.setName("Butter");
         productExisting.setPrice(250.0);
 
-        ProductRequest update = new ProductRequest();
-        update.setName("Milk");
-        update.setPrice(600.0);
-        update.setCategoryId(1L);
+        ProductRequest update = new ProductRequest("Milk",600.0, 1L);
 
         when(productRepository.findById(productExisting.getId())).thenReturn(Optional.of(productExisting));
         when(categoryRepository.findById(1L)).thenReturn(Optional.of(category));
@@ -193,10 +190,8 @@ public class ProductServiceTest {
         productNotExist.setName("Rice");
         productNotExist.setPrice(100.0);
 
-         ProductRequest update = new ProductRequest();
-         update.setName("Milk");
-         update.setPrice(600.0);
-         update.setCategoryId(1L);
+         ProductRequest update = new ProductRequest("Milk", 600.0,1L);
+
 
         when(productRepository.findById(productNotExist.getId())).thenReturn(Optional.of(productNotExist));
         when(categoryRepository.findById(1L)).thenReturn(Optional.of(category));

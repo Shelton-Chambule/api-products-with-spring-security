@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import project.product.spring.security.dto.request.UserRequest;
 import project.product.spring.security.dto.response.UserResponse;
 import project.product.spring.security.entity.User;
+import project.product.spring.security.entity.UserRole;
 import project.product.spring.security.mapper.UserMapper;
 import project.product.spring.security.repository.UserRepository;
 import project.product.spring.security.exception.ResourceNotFound;
@@ -41,7 +42,8 @@ public class UserService implements UserDetailsService {
         User user = mapper.toEntity(userRequestDTO);
         verifyLogin(user.getLogin());
         log.info("Creating new user with login '{}'", user.getLogin());
-        user.setPassword(passwordEncoder.encode(userRequestDTO.getPassword()));
+        user.setPassword(passwordEncoder.encode(userRequestDTO.password()));
+        user.setRole(UserRole.USER);
         User saved = userRepository.save(user);
         log.info("User '{}' created successfully", saved.getLogin());
         return mapper.toResponse(saved);
@@ -88,8 +90,8 @@ public UserResponse update(Long userId, UserRequest userRequestDTO) {
 }
 
 private void updateUser(User user, UserRequest userRequestDTO) {
-    user.setLogin(userRequestDTO.getLogin());
-    user.setPassword(passwordEncoder.encode(userRequestDTO.getPassword()));
+    user.setLogin(userRequestDTO.login());
+    user.setPassword(passwordEncoder.encode(userRequestDTO.password()));
 }
 
 private String verifyLogin(String login) {

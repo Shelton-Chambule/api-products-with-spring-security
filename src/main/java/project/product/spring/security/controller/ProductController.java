@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import project.product.spring.security.dto.request.ProductRequest;
@@ -21,7 +22,7 @@ public class ProductController {
 
     @PostMapping("/saveProduct")
     public ResponseEntity<ProductResponse> saveProduct(@RequestBody @Valid ProductRequest productRequest) {
-        log.info("POST /products/saveProduct - name '{}'", productRequest.getName());
+        log.info("POST /products/saveProduct - name '{}'", productRequest.name());
         return ResponseEntity.status(HttpStatus.CREATED).body(productServices.createProduct(productRequest));
     }
 
@@ -31,14 +32,14 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.CREATED).body(productServices.findAllProduct(pageable));
     }
 
-    @PutMapping("/{productId}")
+    @PutMapping(value = "/{productId}", produces = MediaType.APPLICATION_JSON_VALUE)
     public  ResponseEntity<ProductResponse> updateProduct(@PathVariable  Long productId,  @RequestBody @Valid  ProductRequest productRequest){
-        log.info("PUT /products/{} - name '{}'", productId, productRequest.getName());
+        log.info("PUT /products/{} - name '{}'", productId, productRequest.name());
         return ResponseEntity.ok().body( productServices.updateProduct(productId,productRequest));
     }
 
-    @GetMapping("/{productId}")
-    public  ResponseEntity<ProductResponse> getOneProduct(Long productId){
+    @GetMapping(value = "/{productId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public  ResponseEntity<ProductResponse> getOneProduct(@PathVariable Long productId){
         log.debug("GET /products/{}", productId);
         return ResponseEntity.status(HttpStatus.OK).body(productServices.findByIdProduct(productId));
     }

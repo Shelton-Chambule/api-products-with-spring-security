@@ -4,13 +4,13 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-//@SpringBootApplication
+@SpringBootApplication
 public class Application {
 
-	private  static  PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
 	public static void main(String[] args) {
-		System.out.println(passwordEncoder.encode("123456789"));
-		//SpringApplication.run(Application.class, args);
+
+		SpringApplication.run(Application.class, args);
 	}
 
 }

@@ -1,4 +1,5 @@
 package project.product.spring.security.services;
+
 import project.product.spring.security.dto.request.ProductRequest;
 import project.product.spring.security.dto.response.ProductResponse;
 import project.product.spring.security.entity.Category;
@@ -26,18 +27,18 @@ public class ProductService {
     @Transactional
     public ProductResponse createProduct(ProductRequest productRequestDTO) {
 
-        log.info("Creating product '{}' for category id {}", productRequestDTO.getName(), productRequestDTO.getCategoryId());
+        log.info("Creating product '{}' for category id {}", productRequestDTO.name(), productRequestDTO.categoryId());
 
-        Category category = categoryRepository.findById(productRequestDTO.getCategoryId()).orElseThrow(() -> {
-            log.warn("Category with id {} not found while creating product '{}'", productRequestDTO.getCategoryId(), productRequestDTO.getName());
-            return new ResourceNotFound(productRequestDTO.getCategoryId());
+        Category category = categoryRepository.findById(productRequestDTO.categoryId()).orElseThrow(() -> {
+            log.warn("Category with id {} not found while creating product '{}'", productRequestDTO.categoryId(), productRequestDTO.name());
+            return new ResourceNotFound(productRequestDTO.categoryId());
         });
 
         Product product = mapper.toEntity(productRequestDTO);
         product.setCategory(category);
 
         Product savedProduct = productRepository.save(product);
-        log.info("Product '{}' created successfully", productRequestDTO.getName());
+        log.info("Product '{}' created successfully", productRequestDTO.name());
         return mapper.toResponse(savedProduct);
     }
 
@@ -82,12 +83,12 @@ public class ProductService {
     }
 
     private void update(Product product, ProductRequest productRequestDTO) {
-        Category category = categoryRepository.findById(productRequestDTO.getCategoryId()).orElseThrow(() -> {
-            log.warn("Category with id {} not found while updating product", productRequestDTO.getCategoryId());
-            return new ResourceNotFound(productRequestDTO.getCategoryId());
+        Category category = categoryRepository.findById(productRequestDTO.categoryId()).orElseThrow(() -> {
+            log.warn("Category with id {} not found while updating product", productRequestDTO.categoryId());
+            return new ResourceNotFound(productRequestDTO.categoryId());
         });
-        product.setName(productRequestDTO.getName());
-        product.setPrice(productRequestDTO.getPrice());
+        product.setName(productRequestDTO.name());
+        product.setPrice(productRequestDTO.price());
         product.setCategory(category);
     }
 

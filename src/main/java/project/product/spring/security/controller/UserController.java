@@ -28,20 +28,20 @@ public class UserController {
 
     @PostMapping("/createUser")
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest userRequest){
-        log.info("POST /users/createUser - login '{}'", userRequest.getLogin());
+        log.info("POST /users/createUser - login '{}'", userRequest.login());
         return  ResponseEntity.status(HttpStatus.CREATED).body(userServices.createUser( userRequest));
     }
 
     @PostMapping("/login")
     public ResponseEntity<TokenResponse> login(@RequestBody @Valid UserRequest userRequest){
 
-        log.info("POST /users/login - attempt for login '{}'", userRequest.getLogin());
+        log.info("POST /users/login - attempt for login '{}'", userRequest.login());
 
-        var  username = new UsernamePasswordAuthenticationToken(userRequest.getLogin(), userRequest.getPassword());
+        var  username = new UsernamePasswordAuthenticationToken(userRequest.login(), userRequest.password());
         var authentication = authenticationManager.authenticate(username);
 
         var token = tokenService.generateToken((User) authentication.getPrincipal());
-        log.info("User '{}' authenticated successfully", userRequest.getLogin());
+        log.info("User '{}' authenticated successfully", userRequest.login());
         return ResponseEntity.status(HttpStatus.OK).body(new TokenResponse(token));
     }
 

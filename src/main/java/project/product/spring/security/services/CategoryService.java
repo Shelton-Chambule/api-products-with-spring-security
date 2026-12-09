@@ -22,9 +22,9 @@ public class CategoryService {
     private final CategoryMapper mapper;
 
     public CategoryResponse createCategory(CategoryRequest categoryRequest) {
-        log.info("Creating category with name '{}'", categoryRequest.getName());
+        log.info("Creating category with name '{}'", categoryRequest.name());
         CategoryResponse response = mapper.toResponse(categoryRepository.save(mapper.toEntity(categoryRequest)));
-        log.info("Category '{}' created successfully", categoryRequest.getName());
+        log.info("Category '{}' created successfully", categoryRequest.name());
         return response;
     }
 
@@ -69,6 +69,6 @@ public class CategoryService {
     }
 
     private void updateCategory(Category categoryId, CategoryRequest categoryRequest) {
-        categoryId.setName(categoryRequest.getName());
+        categoryId.setName(categoryRequest.name());
     }
 }

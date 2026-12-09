@@ -48,7 +48,7 @@ public class CategoryServiceTest {
     void create_should_createCategorySuccessfully(){
 
         Category entity = new Category();
-        entity.setName(categoryRequest.getName());
+        entity.setName(categoryRequest.name());
 
         Category saveCategory = new Category();
         saveCategory.setId(1L);
