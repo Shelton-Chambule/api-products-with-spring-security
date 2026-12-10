@@ -1,6 +1,8 @@
 package service;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -23,9 +25,11 @@ import project.product.spring.security.exception.ResourceNotFound;
 import project.product.spring.security.mapper.UserMapper;
 import project.product.spring.security.repository.UserRepository;
 import project.product.spring.security.services.UserService;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -56,7 +60,8 @@ class UserServiceTest {
     @Mock
     private UserResponse userResponse;
 
-    @BeforeEach// Corre antes de cada teste e  prepara o cenário ou os dados
+    @BeforeEach
+// Corre antes de cada teste e  prepara o cenário ou os dados
     void setUp() {
         passwordEncoder = new BCryptPasswordEncoder();
         userRequest = new UserRequest("chambule@gmail.com", "123456789", UserRole.USER);
@@ -76,7 +81,7 @@ class UserServiceTest {
     void create_should_createUser_when_DataValid() {
 
         when(userMapper.toEntity(userRequest)).thenReturn(entity);
-       // when(passwordEncoder.encode(userRequest.getPassword())).thenReturn("$2a$10$vBUCs.9YHNJCUYCTC9dmluYmjF9WmvyHB/r2yAXAXpJP1Ms/LAXea");
+        // when(passwordEncoder.encode(userRequest.getPassword())).thenReturn("$2a$10$vBUCs.9YHNJCUYCTC9dmluYmjF9WmvyHB/r2yAXAXpJP1Ms/LAXea");
         when(userRepository.save(entity)).thenReturn(saved);
         when(userMapper.toResponse(saved)).thenReturn(userResponse);
 
@@ -151,7 +156,7 @@ class UserServiceTest {
         userExisting.setPassword("12345678");
         userExisting.setRole(UserRole.USER);
 
-        UserRequest request = new UserRequest("malo@gmail.com","012345678",UserRole.ADMIN);
+        UserRequest request = new UserRequest("malo@gmail.com", "012345678", UserRole.ADMIN);
 
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(userExisting));
@@ -176,6 +181,33 @@ class UserServiceTest {
         assertThrows(ResourceNotFound.class, (() -> userService.update(userIdNotExisting, userRequest)));
 
         verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("Should find all product return page response")
+    void shouldFindAllProduct() {
+
+        Pageable pageable = PageRequest.of(0, 10);
+
+        User user = new User(1L, "chambule@gmail.com", "12345", UserRole.USER);
+
+        UserResponse response = new UserResponse(1L, "chambule@gmail.com", UserRole.USER);
+
+        List<User> userList = List.of(user);
+
+        Page<User> userPage = new PageImpl<>(userList, pageable, userList.size());
+
+        when(userRepository.findAll(pageable)).thenReturn(userPage);
+        when(userMapper.toResponse(user)).thenReturn(response);
+
+        Page<UserResponse> result = userService.findAll(pageable);
+
+        assertEquals(1, result.getTotalElements()); // Verifica se somando o numero total de paginas, quantos elementos tem na lista
+        assertEquals(1,result.getContent().size());  // verifica quantos elementos vieram dessa  pagina;
+        assertEquals(1, result.getContent().get(0).getId()); // verifica se na pagina especifica contem o  Id;
+
+        verify(userRepository, times(1)).findAll(pageable);
+
     }
 
 }

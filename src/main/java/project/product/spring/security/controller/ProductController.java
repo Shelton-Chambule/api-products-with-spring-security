@@ -29,7 +29,7 @@ public class ProductController {
     @GetMapping("/findAll")
     public ResponseEntity<Page<ProductResponse>> getAllProduct(Pageable pageable){
         log.debug("GET /products/findAll - page {}", pageable.getPageNumber());
-        return ResponseEntity.status(HttpStatus.CREATED).body(productServices.findAllProduct(pageable));
+        return ResponseEntity.status(HttpStatus.OK).body(productServices.findAllProduct(pageable));
     }
 
     @PutMapping(value = "/{productId}", produces = MediaType.APPLICATION_JSON_VALUE)

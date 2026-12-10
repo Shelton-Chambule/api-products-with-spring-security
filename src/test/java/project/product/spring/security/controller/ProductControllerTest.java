@@ -5,15 +5,23 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import project.product.spring.security.dto.request.ProductRequest;
 import project.product.spring.security.dto.response.ProductResponse;
+import project.product.spring.security.entity.Category;
 import project.product.spring.security.entity.Product;
 import project.product.spring.security.services.ProductService;
 import tools.jackson.databind.ObjectMapper;
+
+import java.util.List;
+
 import static net.bytebuddy.matcher.ElementMatchers.is;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -115,6 +123,27 @@ class ProductControllerTest {
                 .andExpect(status().isBadRequest());
 
         verify(productService, times(0)).updateProduct(any(),any());
+
+        }
+
+        @Test
+        @DisplayName("Should find all products with page")
+        void shouldFindAllProducts() throws Exception {
+
+            Pageable pageable = PageRequest.of(0,20);
+
+            ProductResponse product  = new ProductResponse(1L,"Rice", 200.0,1L);
+
+            List<ProductResponse> productResponses = List.of(product);
+
+            Page<ProductResponse> productPage = new PageImpl<>(productResponses, pageable, productResponses.size());
+
+            when(productService.findAllProduct(pageable)).thenReturn(productPage);
+
+            mockMvc.perform(get("/products/findAll"))
+                    .andExpect(status().isOk());
+
+            verify(productService, times(1)).findAllProduct(pageable);
 
         }
 }

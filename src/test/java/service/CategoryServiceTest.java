@@ -6,6 +6,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import project.product.spring.security.dto.request.CategoryRequest;
 import project.product.spring.security.dto.response.CategoryResponse;
 import project.product.spring.security.entity.Category;
@@ -14,6 +18,7 @@ import project.product.spring.security.mapper.CategoryMapper;
 import project.product.spring.security.repository.CategoryRepository;
 import project.product.spring.security.services.CategoryService;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -127,5 +132,33 @@ public class CategoryServiceTest {
         assertThrows(ResourceNotFound.class, (() -> categoryService.deleteCategory(categoryIdNotExist)));
 
         verify(categoryRepository, times(1)).deleteById(categoryIdNotExist);
+    }
+
+    @Test
+    @DisplayName("Should find all products with page")
+    void shouldFindAllProducts(){
+
+        Pageable pageable = PageRequest.of(0,5);
+
+        Category category = new Category(1L,"Alimentary");
+
+        List<Category> categoryList = List.of(category);
+
+        Page<Category> categoryPage = new PageImpl<>(categoryList, pageable, categoryList.size());
+
+        CategoryResponse response = new CategoryResponse(1L,"Alimentary");
+
+        when(categoryRepository.findAll(pageable)).thenReturn(categoryPage);
+        when(categoryMapper.toResponse(category)).thenReturn(response);
+
+        Page<CategoryResponse> categoryResponses = categoryService.findAll(pageable);
+
+
+        assertEquals(1, categoryResponses.getTotalElements());
+        assertEquals(1,categoryResponses.getContent().size());
+        assertEquals(1, categoryResponses.getContent().get(0).getId());
+
+        verify(categoryRepository, times(1)).findAll(pageable);
+
     }
 }

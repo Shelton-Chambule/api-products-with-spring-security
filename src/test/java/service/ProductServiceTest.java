@@ -1,11 +1,15 @@
 package service;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import project.product.spring.security.dto.request.ProductRequest;
 import project.product.spring.security.dto.response.ProductResponse;
 import project.product.spring.security.entity.Category;
@@ -200,5 +204,33 @@ public class ProductServiceTest {
          assertThrows(ResourceNotFound.class, () -> productService.updateProduct(4L,update));
 
          verify(productRepository, times(1)).save(productNotExist);
+     }
+
+     @Test
+     @DisplayName("Should find all products with page")
+     void shouldFindAllProducts(){
+
+        Category category = new Category(1L,"Alimentary");
+
+         Pageable pageable = PageRequest.of(0,5);
+
+         Product product = new Product(1L,"Rice",200.0, category);
+
+         List<Product> productList = List.of(product);
+
+         Page<Product> productPage = new PageImpl<>(productList, pageable, productList.size());
+
+         ProductResponse response = new ProductResponse(1L,"Rice",200.0, 1L);
+
+         when(productRepository.findAll(pageable)).thenReturn(productPage);
+         when(productMapper.toResponse(product)).thenReturn(response);
+
+         Page<ProductResponse> productResponse = productService.findAllProduct(pageable);
+         assertEquals(1, productResponse.getTotalElements());
+         assertEquals(1, productResponse.getContent().size());
+         assertEquals(1, productResponse.getContent().get(0).getId())
+         ;
+         verify(productRepository, times(1)).findAll(pageable);
+
      }
 }

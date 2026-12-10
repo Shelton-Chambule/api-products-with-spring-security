@@ -6,15 +6,24 @@ import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import project.product.spring.security.dto.request.UserRequest;
 import project.product.spring.security.dto.response.UserResponse;
+import project.product.spring.security.entity.User;
 import project.product.spring.security.entity.UserRole;
 import project.product.spring.security.services.UserService;
 import tools.jackson.databind.ObjectMapper;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.hamcrest.Matchers.is;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -104,5 +113,25 @@ class UserControllerTest {
 
         verify(userService, times(1)).update(1L,userRequest);
 
+    }
+
+    @Test
+    @DisplayName("Should find all users with page ")
+    void shouldFindAllUsers() throws Exception {
+
+        Pageable pageable = PageRequest.of(0,20);
+
+        UserResponse user = new UserResponse(1L, "chambule@gmail.com", UserRole.USER);
+
+        List<UserResponse> userList = List.of(user);
+
+        Page<UserResponse> userResponsePage = new PageImpl<>(userList, pageable, userList.size());
+
+        when(userService.findAll(pageable)).thenReturn(userResponsePage);
+
+        mockMvc.perform(MockMvcRequestBuilders.get("/users/findAll"))
+                .andExpect(status().isOk());
+
+            verify(userService, times(1)).findAll(pageable);
     }
 }
