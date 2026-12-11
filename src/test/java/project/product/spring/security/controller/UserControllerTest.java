@@ -2,7 +2,6 @@ package project.product.spring.security.controller;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -16,12 +15,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import project.product.spring.security.dto.request.UserRequest;
 import project.product.spring.security.dto.response.UserResponse;
-import project.product.spring.security.entity.User;
-import project.product.spring.security.entity.UserRole;
-import project.product.spring.security.services.UserService;
+import project.product.spring.security.enums.UserRole;
+import project.product.spring.security.service.UserService;
 import tools.jackson.databind.ObjectMapper;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.hamcrest.Matchers.is;

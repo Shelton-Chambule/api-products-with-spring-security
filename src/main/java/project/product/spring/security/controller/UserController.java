@@ -13,8 +13,8 @@ import project.product.spring.security.dto.response.TokenResponse;
 import project.product.spring.security.dto.request.UserRequest;
 import project.product.spring.security.dto.response.UserResponse;
 import project.product.spring.security.entity.User;
-import project.product.spring.security.services.TokenService;
-import project.product.spring.security.services.UserService;
+import project.product.spring.security.service.TokenService;
+import project.product.spring.security.service.UserService;
 
 @RestController
 @RequestMapping("/users")

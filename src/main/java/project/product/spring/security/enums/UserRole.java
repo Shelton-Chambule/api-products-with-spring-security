@@ -1,4 +1,4 @@
-package project.product.spring.security.entity;
+package project.product.spring.security.enums;
 public enum UserRole {
 
     ADMIN("admin"),

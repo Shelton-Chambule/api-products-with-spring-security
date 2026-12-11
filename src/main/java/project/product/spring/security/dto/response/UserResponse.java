@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import project.product.spring.security.entity.User;
-import project.product.spring.security.entity.UserRole;
+import project.product.spring.security.enums.UserRole;
 
 @AllArgsConstructor
 @NoArgsConstructor

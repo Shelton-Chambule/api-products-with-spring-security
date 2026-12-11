@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import project.product.spring.security.dto.request.ProductRequest;
 import project.product.spring.security.dto.response.ProductResponse;
-import project.product.spring.security.services.ProductService;
+import project.product.spring.security.service.ProductService;
 
 @RestController
 @RequestMapping("/products")

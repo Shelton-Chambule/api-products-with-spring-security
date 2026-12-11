@@ -15,15 +15,12 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import project.product.spring.security.dto.request.ProductRequest;
 import project.product.spring.security.dto.response.ProductResponse;
-import project.product.spring.security.entity.Category;
-import project.product.spring.security.entity.Product;
-import project.product.spring.security.services.ProductService;
+import project.product.spring.security.service.ProductService;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
 import static net.bytebuddy.matcher.ElementMatchers.is;
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;

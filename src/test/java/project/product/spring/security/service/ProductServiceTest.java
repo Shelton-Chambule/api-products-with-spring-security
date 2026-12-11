@@ -1,4 +1,4 @@
-package service;
+package project.product.spring.security.service;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,8 +18,8 @@ import project.product.spring.security.exception.ResourceNotFound;
 import project.product.spring.security.mapper.ProductMapper;
 import project.product.spring.security.repository.CategoryRepository;
 import project.product.spring.security.repository.ProductRepository;
-import project.product.spring.security.services.ProductService;
-import java.util.ArrayList;
+import project.product.spring.security.service.ProductService;
+
 import java.util.List;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;

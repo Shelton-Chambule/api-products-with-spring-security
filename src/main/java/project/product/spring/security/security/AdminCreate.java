@@ -2,11 +2,9 @@ package project.product.spring.security.security;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import project.product.spring.security.dto.request.UserRequest;
 import project.product.spring.security.entity.User;
-import project.product.spring.security.entity.UserRole;
+import project.product.spring.security.enums.UserRole;
 import project.product.spring.security.repository.UserRepository;
 
 @Configuration

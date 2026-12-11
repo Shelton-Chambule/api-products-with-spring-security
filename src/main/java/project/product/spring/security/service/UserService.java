@@ -1,4 +1,4 @@
-package project.product.spring.security.services;
+package project.product.spring.security.service;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import project.product.spring.security.dto.request.UserRequest;
 import project.product.spring.security.dto.response.UserResponse;
 import project.product.spring.security.entity.User;
-import project.product.spring.security.entity.UserRole;
+import project.product.spring.security.enums.UserRole;
 import project.product.spring.security.mapper.UserMapper;
 import project.product.spring.security.repository.UserRepository;
 import project.product.spring.security.exception.ResourceNotFound;

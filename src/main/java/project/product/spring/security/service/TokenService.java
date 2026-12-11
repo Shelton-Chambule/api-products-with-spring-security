@@ -1,4 +1,4 @@
-package project.product.spring.security.services;
+package project.product.spring.security.service;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;

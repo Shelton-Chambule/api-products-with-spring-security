@@ -9,7 +9,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import project.product.spring.security.repository.UserRepository;
-import project.product.spring.security.services.TokenService;
+import project.product.spring.security.service.TokenService;
 import java.io.IOException;
 
 @Component

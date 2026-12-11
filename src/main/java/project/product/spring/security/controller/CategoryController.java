@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import project.product.spring.security.dto.request.CategoryRequest;
 import project.product.spring.security.dto.response.CategoryResponse;
-import project.product.spring.security.services.CategoryService;
+import project.product.spring.security.service.CategoryService;
 
 @RestController
 @RequestMapping("/categorys")

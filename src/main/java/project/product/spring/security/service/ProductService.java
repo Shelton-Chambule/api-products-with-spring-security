@@ -1,4 +1,4 @@
-package project.product.spring.security.services;
+package project.product.spring.security.service;
 import project.product.spring.security.dto.request.ProductRequest;
 import project.product.spring.security.dto.response.ProductResponse;
 import project.product.spring.security.entity.Category;

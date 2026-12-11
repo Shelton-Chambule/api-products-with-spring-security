@@ -1,13 +1,11 @@
-package service;
+package project.product.spring.security.service;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -15,18 +13,15 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import project.product.spring.security.dto.request.UserRequest;
 import project.product.spring.security.dto.response.UserResponse;
-import project.product.spring.security.entity.Category;
 import project.product.spring.security.entity.User;
-import project.product.spring.security.entity.UserRole;
+import project.product.spring.security.enums.UserRole;
 import project.product.spring.security.exception.ResourceNotFound;
 import project.product.spring.security.mapper.UserMapper;
 import project.product.spring.security.repository.UserRepository;
-import project.product.spring.security.services.UserService;
+import project.product.spring.security.service.UserService;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

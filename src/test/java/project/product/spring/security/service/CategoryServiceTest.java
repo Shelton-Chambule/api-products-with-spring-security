@@ -1,4 +1,4 @@
-package service;
+package project.product.spring.security.service;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -16,7 +16,7 @@ import project.product.spring.security.entity.Category;
 import project.product.spring.security.exception.ResourceNotFound;
 import project.product.spring.security.mapper.CategoryMapper;
 import project.product.spring.security.repository.CategoryRepository;
-import project.product.spring.security.services.CategoryService;
+import project.product.spring.security.service.CategoryService;
 
 import java.util.List;
 import java.util.Optional;

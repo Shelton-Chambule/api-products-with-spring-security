@@ -12,19 +12,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import project.product.spring.security.dto.request.CategoryRequest;
 import project.product.spring.security.dto.response.CategoryResponse;
-import project.product.spring.security.dto.response.ProductResponse;
-import project.product.spring.security.entity.Category;
-import project.product.spring.security.services.CategoryService;
+import project.product.spring.security.service.CategoryService;
 import tools.jackson.databind.ObjectMapper;
-import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 
 import java.util.List;
 
 import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
